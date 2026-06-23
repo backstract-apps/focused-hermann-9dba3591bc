@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: focused-hermann-9dba3591bc-route
+  namespace: apps-prod
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /us-east-2-backstractelb-5b5cdc-coll-f97a313f6e6e4b289ae7c058ad3b1aa8
+      backendRefs:
+        - name: focused-hermann-9dba3591bc-srv
+          port: 80
